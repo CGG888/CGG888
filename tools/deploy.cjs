@@ -52,7 +52,13 @@ const PAGES_PATH = "/docs"; // GitHub Pages serves this directory
 
 /** Files published even though they sit in the repo root. README.md is the
  *  GitHub *profile* README — it must stay, and this script rewrites it on purpose. */
-const ROOT_FILES = ["README.md", "DEPLOY.md", ".gitignore"];
+const ROOT_FILES = [
+  "README.md",
+  "DEPLOY.md",
+  ".gitignore",
+  ".github/FUNDING.yml", // Sponsor button → https://mtoo.vip/sponsor
+  ".github/workflows/profile-telemetry.yml", // daily, self-hosted GitHub telemetry SVG
+];
 
 /** tools/ is shipped so the build is reproducible; the capture artefacts are not. */
 const TOOLS_RE = /^tools\/[^/]+\.(cjs|py|json)$/;

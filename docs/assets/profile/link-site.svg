@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="150" height="46" viewBox="0 0 150 46" role="img" aria-labelledby="title desc">
+<title id="title">mtoo.vip</title>
+<desc id="desc">mtoo.vip — CGG888</desc>
+<defs><linearGradient id="btnGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7BF7FF"/><stop offset=".55" stop-color="#4DE8F7"/><stop offset="1" stop-color="#7AF5CF"/></linearGradient></defs>
+<rect x="1" y="1" width="148" height="44" rx="22" fill="url(#btnGrad)" stroke="none" stroke-opacity="0" stroke-width="1.2"/>
+
+<text x="24" y="29.5" font-family="'Bahnschrift','Segoe UI Variable Display','Segoe UI','Helvetica Neue','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="16" font-weight="600" letter-spacing=".2" fill="#04131A">mtoo.vip</text>
+<path d="M119 27 L130 16 M122 16 H130 V24" fill="none" stroke="#04131A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

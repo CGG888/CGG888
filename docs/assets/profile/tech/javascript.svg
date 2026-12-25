@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="130" height="40" viewBox="0 0 130 40" role="img" aria-labelledby="title desc">
+<title id="title">JavaScript</title>
+<desc id="desc">JavaScript — tool in the CGG888 stack</desc>
+<rect x=".75" y=".75" width="128.5" height="38.5" rx="19.25" fill="#0B1420" stroke="#22384C" stroke-width="1.5"/>
+<circle cx="18" cy="20" r="3.4" fill="#FFE066"/>
+<circle cx="18" cy="20" r="7" fill="#FFE066" opacity=".11"/>
+<text x="30" y="25.3" font-family="'Bahnschrift','Segoe UI Variable Display','Segoe UI','Helvetica Neue','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="15" font-weight="600" fill="#DCEBFA">JavaScript</text>
+</svg>

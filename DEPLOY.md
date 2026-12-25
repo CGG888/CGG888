@@ -55,6 +55,20 @@ python tools/prepare-assets.py  # → docs/assets/img/**（需要 Pillow）
 （`D:\github\SrcBox`、`D:\github\channel-sentinel`），
 所以它只能在这台机器上重跑；产物已提交，线上不依赖它。
 
+### GitHub 个人主页的图
+
+```bash
+node tools/build-profile.cjs            # 抓最新 GraphQL 数据 → tools/profile-snapshot.json + 23 个 SVG
+node tools/build-profile.cjs --offline  # 不联网，用上一次快照重画
+node tools/build-profile.cjs --telemetry-only --out=telemetry.svg  # 每日工作流只跑这一条
+```
+
+`docs/assets/profile/**` 是 `github.com/CGG888` 个人主页 README 的全部配图：横幅、五个导航胶囊、
+12 个工具徽章、GitHub 遥测、两张内嵌**真实界面截图**的项目卡、近况和赞助卡。
+遥测由 `.github/workflows/profile-telemetry.yml` 每天 10:17（北京时间）刷新，
+提交到 `profile-assets` 分支的 `telemetry.svg`，README 只引用那张图；因此每日提交不会动 `main`，
+也不会触发 mtoo.vip 的 Pages 重新构建。`.github/FUNDING.yml` 把仓库的 Sponsor 按钮指向赞助页。
+
 ## 4. 发布
 
 发布源：仓库 `CGG888/CGG888`，从 **main 分支的 `/docs` 目录**发布（不需要 Actions）。

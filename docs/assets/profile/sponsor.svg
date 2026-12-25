@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="256" viewBox="0 0 1200 256" role="img" aria-labelledby="title desc">
+<title id="title">觉得有用？请我喝杯茶。</title>
+<desc id="desc">赞助 CGG888：不接广告，不做会员。点击前往 mtoo.vip/sponsor 赞助页。</desc>
+
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B101C"/><stop offset=".55" stop-color="#0B0A15"/><stop offset="1" stop-color="#140A1B"/></linearGradient>
+    <radialGradient id="sglowA" cx=".84" cy=".5" r=".45"><stop offset="0" stop-color="#FF4FD0" stop-opacity=".22"/><stop offset="1" stop-color="#FF4FD0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sglowB" cx=".04" cy=".15" r=".55"><stop offset="0" stop-color="#5CEBFF" stop-opacity=".1"/><stop offset="1" stop-color="#5CEBFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sbtn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8BE0"/><stop offset=".5" stop-color="#FF63D2"/><stop offset="1" stop-color="#9E8CFF"/></linearGradient>
+    <linearGradient id="sborder" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5CEBFF" stop-opacity=".48"/><stop offset=".55" stop-color="#42324F" stop-opacity=".6"/><stop offset="1" stop-color="#FF6BD6" stop-opacity=".62"/></linearGradient>
+    <clipPath id="sclip"><rect width="1200" height="256" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#sclip)">
+    <rect width="1200" height="256" fill="url(#sbg)"/>
+    <rect width="1200" height="256" fill="url(#sglowA)"/>
+    <rect width="1200" height="256" fill="url(#sglowB)"/>
+    <text x="64" y="62" font-family="'Cascadia Mono','JetBrains Mono','SFMono-Regular','Menlo',Consolas,'Liberation Mono',monospace" font-size="13" font-weight="700" letter-spacing="2.6" fill="#FF8BE0">SUPPORT THE SIGNAL</text>
+    <text x="62" y="128" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="46" font-weight="800" letter-spacing=".5" fill="#F7FAFF">觉得有用？请我喝杯茶。</text>
+    <text x="64" y="174" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="21" fill="#9CB1C6">不接广告，不做会员。如果这些小工具帮到了你，可以请我喝杯茶。</text>
+    <text x="64" y="210" font-family="'Cascadia Mono','JetBrains Mono','SFMono-Regular','Menlo',Consolas,'Liberation Mono',monospace" font-size="12" letter-spacing="1.8" fill="#6F879D">OPEN SOURCE · SELF-HOSTED · NO ADS</text>
+
+    <!-- line-art tea cup -->
+    <g fill="none" stroke="#FF8BE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+      <path d="M795 112 H872 V148 C872 164 860 176 845 176 H822 C807 176 795 164 795 148 Z"/>
+      <path d="M872 124 H885 C899 124 899 147 885 147 H872"/>
+      <path d="M812 98 C804 88 818 84 811 73"/>
+      <path d="M832 98 C824 88 838 84 831 73"/>
+      <path d="M852 98 C844 88 858 84 851 73"/>
+      <path d="M784 184 H884" stroke-opacity=".55"/>
+    </g>
+
+    <rect x="930" y="96" width="214" height="58" rx="29" fill="url(#sbtn)"/>
+    <text x="1037" y="130.5" text-anchor="middle" font-family="'Bahnschrift','Segoe UI Variable Display','Segoe UI','Helvetica Neue','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="18" font-weight="700" letter-spacing=".8" fill="#160715">前往赞助页 ↗</text>
+    <text x="1037" y="187" text-anchor="middle" font-family="'Cascadia Mono','JetBrains Mono','SFMono-Regular','Menlo',Consolas,'Liberation Mono',monospace" font-size="13.5" letter-spacing="1.6" fill="#B09AC2">mtoo.vip/sponsor</text>
+  </g>
+  <rect x=".75" y=".75" width="1198.5" height="254.5" rx="27.25" fill="none" stroke="url(#sborder)" stroke-width="1.5"/>
+</svg>

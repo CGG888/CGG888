@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-10-15T00:59:32.600Z",
+  "updatedAt": "2026-12-25T04:55:04.977Z",
   "note": "last verified star counts; fallback only",
   "stars": {
-    "SrcBox": 144,
-    "channel-sentinel": 75
+    "SrcBox": 304,
+    "channel-sentinel": 80
   }
 }
