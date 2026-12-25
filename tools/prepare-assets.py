@@ -91,18 +91,20 @@ def qr(src, dst_rel):
 
 
 def og_card(dst):
-    """1200x630 Open Graph card, drawn in the same minimal-dark key as the site:
-    near-black ground, one accent rule, bold han headline, quiet meta row."""
+    """1200x630 Open Graph card in the Liquid Glass key: warm paper ground, ink
+    type, and a deep-sea panel carrying a glass capsule so the style reads at a
+    glance."""
     from PIL import ImageDraw, ImageFont
 
     W, H = 1200, 630
-    BG = (11, 13, 16)          # --bg    #0b0d10
-    LINE = (31, 36, 44)        # --line  #1f242c
-    FG = (231, 234, 238)       # --text  #e7eaee
-    DIM = (141, 151, 165)      # --muted #8d97a5
-    ACC = (86, 200, 216)       # --accent #56c8d8
+    PAPER = (243, 242, 237)     # --paper  #f3f2ed
+    INK = (32, 41, 41)          # --ink    #202929
+    SCENE = (37, 65, 74)        # --scene  #25414a
+    MIST = (228, 239, 235)      # --mist   #e4efeb
+    FOCUS = (85, 123, 121)      # --focus  #557b79
+    MUTED = (85, 96, 95)
 
-    im = Image.new("RGB", (W, H), BG)
+    im = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(im)
 
     def pick(*cands):
@@ -114,28 +116,37 @@ def og_card(dst):
     WINFONTS = r"C:\Windows\Fonts"
     han = ImageFont.truetype(pick(os.path.join(WINFONTS, "msyhbd.ttc"),
                                  os.path.join(WINFONTS, "simhei.ttf"),
-                                 os.path.join(WINFONTS, "simsun.ttc")), 78)
+                                 os.path.join(WINFONTS, "simsun.ttc")), 64)
     han_s = ImageFont.truetype(pick(os.path.join(WINFONTS, "msyh.ttc"),
-                                   os.path.join(WINFONTS, "simsun.ttc")), 28)
+                                   os.path.join(WINFONTS, "simsun.ttc")), 26)
     mono = ImageFont.truetype(pick(os.path.join(WINFONTS, "consola.ttf"),
-                                  os.path.join(WINFONTS, "cour.ttf")), 20)
-    mono_s = ImageFont.truetype(pick(os.path.join(WINFONTS, "consola.ttf"),
-                                    os.path.join(WINFONTS, "cour.ttf")), 17)
+                                  os.path.join(WINFONTS, "cour.ttf")), 18)
 
-    M = 76
-    # accent rule + labels
-    d.rectangle([M, 92, M + 56, 95], fill=ACC)
-    d.text((M, 56), "MTOO.VIP", font=mono, fill=ACC)
-    d.text((W - M, 58), "CGG888", font=mono, fill=DIM, anchor="ra")
+    M = 72
+    d.text((M, 62), "MTOO.VIP", font=mono, fill=FOCUS)
+    d.text((M, 96), "CGG888", font=mono, fill=MUTED)
 
-    # headline + one supporting line
-    d.text((M - 3, 176), "把信号，搬回自己家。", font=han, fill=FG)
-    d.text((M, 300), "IPTV 网关 · 播放器 · 自托管工具", font=han_s, fill=DIM)
+    d.text((M - 2, 168), "把信号，", font=han, fill=INK)
+    d.text((M - 2, 248), "搬回自己家。", font=han, fill=INK)
+    d.text((M, 356), "IPTV 网关 · 播放器 · 自托管工具", font=han_s, fill=MUTED)
 
-    # bottom rule + meta
-    d.line([(M, 486), (W - M, 486)], fill=LINE, width=1)
-    d.text((M, 512), "两个开源项目 · 代码全部公开", font=han_s, fill=FG)
-    d.text((W - M, 520), "OPEN SOURCE · NO ADS · NO ACCOUNTS", font=mono_s, fill=DIM, anchor="ra")
+    d.line([(M, 470), (M + 380, 470)], fill=(32, 41, 41, 40), width=1)
+    d.text((M, 492), "两个开源项目 · 代码全部公开", font=han_s, fill=INK)
+    d.text((M, 536), "OPEN SOURCE · NO ADS · NO ACCOUNTS", font=mono, fill=MUTED)
+
+    # deep-sea panel with contour lines and a glass capsule on top
+    px, py, pw, ph = 660, 72, 468, 486
+    d.rounded_rectangle([px, py, px + pw, py + ph], radius=36, fill=SCENE)
+    for i in range(7):
+        y0 = py + 60 + i * 62
+        d.line([(px + 24, y0), (px + pw - 24, y0 - 18 + (i % 3) * 12)], fill=(199, 228, 229), width=1)
+    d.rounded_rectangle([px + 96, py + 208, px + pw - 96, py + 268], radius=30,
+                        fill=(255, 255, 255), outline=(255, 255, 255), width=1)
+    d.rounded_rectangle([px + 96, py + 208, px + pw - 96, py + 268], radius=30,
+                        fill=(243, 242, 237))
+    d.rounded_rectangle([px + 96, py + 208, px + pw - 96, py + 268], radius=30,
+                        outline=(255, 255, 255), width=2)
+    d.text((px + pw / 2, py + 238), "LIQUID GLASS", font=mono, fill=SCENE, anchor="mm")
 
     ensure(dst)
     im.save(dst, "PNG", optimize=True)

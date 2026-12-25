@@ -1,7 +1,10 @@
 # mtoo.vip — 发布与维护说明
 
-风格：**minimal-dark**（近黑底 `#0b0d10` + 单一强调色 `#56c8d8` + 系统字体，无辉光、无扫描线、无终端动效）。
-零依赖静态站，没有任何构建步骤、没有 npm 包、没有框架 —— 浏览器打开就是成品。
+风格：**Liquid Glass（液态玻璃）**，取自 stylekit.top 的 liquid-glass 规范：
+纸面底 `#f3f2ed`、墨色 `#202929`、深海底 `#25414a`、薄雾 `#e4efeb`、焦点 `#557b79`；
+玻璃只用在**操作层**（浮动导航胶囊、胶囊按钮），正文与卡片一律用实色面 `#fcfcfa`；
+系统字体 400/500/600，圆角 24px（卡片）/ 999px（按钮与导航），页宽 1120px，section 间距 88px。
+没有霓虹、没有彩虹描边、没有发光。零依赖静态站，没有任何构建步骤、没有 npm 包、没有框架。
 
 > ⚠️ **仓库根目录的 `README.md` 是你的 GitHub 个人主页展示文件。**
 > 这个文件夹就是 `github.com/CGG888/CGG888`，那个 `README.md` 会**直接渲染在你的 GitHub 主页上**。
@@ -117,7 +120,7 @@ GitHub 的限额是公开的（匿名 60 次/小时），ungh.cc 没有限额文
 所以只能当备胎。为了不把 60 次额度浪费在反复刷新的自己身上，成功的取值会在 `sessionStorage` 里缓存 5 分钟。
 
 两种失败都必须**如实说出来**：接口全挂时页面保留快照并把戳记改成「实时源暂时不可用」，
-只有真的抓到了才显示青色的 `LIVE hh:mm · n/m 个仓库已实时核对`。
+只有真的抓到了才显示焦点色的 `LIVE hh:mm · n/m 个仓库已实时核对`。
 单个 `/releases` 请求失败时 `release` 记为 `null` 而不是空串——否则会用 `—` 把快照里正确的版本号盖掉。
 
 ### 4.3 首次开通 Pages 之后要做的事
@@ -136,7 +139,28 @@ GitHub 的限额是公开的（匿名 60 次/小时），ungh.cc 没有限额文
 `build-projects.cjs` 会读 `pinnedItems`，没被置顶的仓库会回退到 REST 取数，不会报错，
 但页面上写的「置顶」要和实际一致，所以改完记得去网页上同步。
 
-## 5. DNS（阿里云万网，`dns1/dns2.hichina.com`）
+## 5. 玻璃层是怎么做的
+
+`site.css` 里的 `.glass` 只是**降级态**：着色玻璃 + `backdrop-filter: blur(16px) saturate(1.2)` + 浮动阴影，
+`::before` 跟随指针画一层高光（`--mx` / `--my`）。
+
+真正的折射在 `site.js`：带 `data-glass` 的元素（导航胶囊、首页 hero 的两个按钮）会被
+现场生成一张**圆角矩形位移图**（canvas：中心平坦，边缘 8–20px 的带状区域弯曲，R/G 通道编码偏移、128 为零位移），
+塞进 SVG `<filter>`（`feImage` + `feDisplacementMap`），再把 `backdrop-filter` 换成
+`url(#id) blur(2px) saturate(1.15)`。窗口尺寸变化时 220ms 防抖重建。
+
+能不能折射由 `CSS.supports("backdrop-filter", "url(#lg-probe)")` 探测 ——
+只有 Chromium 系支持 `url()` 形式的 backdrop-filter，其余浏览器（Safari / Firefox）自动停在降级态，
+**不会报错、不会白屏**，只是没有边缘弯折。改这块时务必两种状态都看一眼。
+
+首页的 `.scene`（深海底 + 径向渐变 + 内联 SVG 等高线）是刻意给玻璃垫的「背后有细节」的场景：
+玻璃只在这层上才看得出折射，纯色纸面上它和普通半透明没区别。
+导航滚过 `.scene` 之后，`IntersectionObserver` 给 `.nav` 加 `is-paper`，
+胶囊从清透玻璃切成着色玻璃 + 墨色文字，保证在浅色纸面上仍然读得清。
+
+按下按钮是 ~110ms 压到 `scale(.96)`，松开 ~420ms 弹回 —— 改 `.btn` 的 transition 时别把这两段合成一段。
+
+## 6. DNS（阿里云万网，`dns1/dns2.hichina.com`）
 
 根域需要 4 条 GitHub A + 4 条 AAAA，`www` 保持 CNAME 到 `cgg888.github.io`；
 根域上不要加 CNAME，也不要留指向家宽的旧 A / AAAA 记录，否则 GitHub 会一直报域名配置不正确。
@@ -152,12 +176,12 @@ GitHub 的限额是公开的（匿名 60 次/小时），ungh.cc 没有限额文
 | `@` | AAAA | `2606:50c0:8002::153` |
 | `@` | AAAA | `2606:50c0:8003::153` |
 
-## 6. 联系邮箱
+## 7. 联系邮箱
 
 站上（页脚、关于页、作品页、赞助页）用的是 **`cgg@mtoo.vip`**。
 如果这个邮箱还没在阿里云企业邮里开通，记得去开一个，或者在 `docs/*.html` 里全局替换掉。
 
-## 7. 目录
+## 8. 目录
 
 ```
 README.md                 ← GitHub 个人主页展示文件（改之前想清楚）
@@ -171,10 +195,10 @@ docs/                     ← 只有这里会发布
   404.html                404
   CNAME  .nojekyll  robots.txt  sitemap.xml
   assets/
-    css/site.css          唯一全站样式表
-    js/site.js            页脚年份
+    css/site.css          唯一全站样式表（Liquid Glass 变量与玻璃层；旧的 neon.css 已删）
+    js/site.js            页脚年份 + 导航 is-paper 切换 + 玻璃折射 + 指针高光
     js/projects.js        渲染入口项目 + 打开页面时现抓星标/版本
-    img/og.png            OG 分享卡
+    img/og.png            OG 分享卡（Liquid Glass 配色）
     img/projects/*.webp   9 张真实截图（omni-01..04、srcbox-01..05）
     img/qr/wechat.png     微信收款码
     img/qr/alipay.png     支付宝收款码
