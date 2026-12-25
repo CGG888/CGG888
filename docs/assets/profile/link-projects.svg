@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="46" viewBox="0 0 160 46" role="img" aria-labelledby="title desc">
-<title id="title">作品 Projects</title>
-<desc id="desc">作品 Projects — CGG888</desc>
+<title id="title">项目 Projects</title>
+<desc id="desc">项目 Projects — CGG888</desc>
 
 <rect x="1" y="1" width="158" height="44" rx="22" fill="#0B1522" stroke="#5CEBFF" stroke-opacity="0.34" stroke-width="1.2"/>
 <circle cx="22" cy="23" r="3" fill="#5CEBFF"/>
-<text x="35" y="29.5" font-family="'Bahnschrift','Segoe UI Variable Display','Segoe UI','Helvetica Neue','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="15" font-weight="600" letter-spacing=".2" fill="#DCEBFA">作品 Projects</text>
+<text x="35" y="29.5" font-family="'Bahnschrift','Segoe UI Variable Display','Segoe UI','Helvetica Neue','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="15" font-weight="600" letter-spacing=".2" fill="#DCEBFA">项目 Projects</text>
 
 </svg>

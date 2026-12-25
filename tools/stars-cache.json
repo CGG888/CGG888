@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-25T04:55:04.977Z",
+  "updatedAt": "2026-12-25T07:57:38.527Z",
   "note": "last verified star counts; fallback only",
   "stars": {
-    "SrcBox": 304,
-    "channel-sentinel": 80
+    "OmniIPTV_Engine": 4,
+    "SrcBox": 304
   }
 }

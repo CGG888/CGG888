@@ -1,17 +1,16 @@
 <div align="center">
 
-<img src="docs/assets/profile/hero.svg" alt="CGG888 — 把信号，搬回自己家。IPTV、流媒体、自托管" width="100%">
+<img src="docs/assets/profile/hero.svg" alt="CGG888 — 把信号，搬回自己家。IPTV 网关、播放器与自托管工具" width="100%">
 
 <br>
 
-<a href="https://mtoo.vip"><img src="docs/assets/profile/link-site.svg" alt="mtoo.vip" height="46"></a> <a href="https://mtoo.vip/projects"><img src="docs/assets/profile/link-projects.svg" alt="作品 Projects" height="46"></a> <a href="https://mtoo.vip/about"><img src="docs/assets/profile/link-about.svg" alt="关于 About" height="46"></a> <a href="https://mtoo.vip/sponsor"><img src="docs/assets/profile/link-sponsor.svg" alt="赞助 Sponsor" height="46"></a> <a href="mailto:cgg@mtoo.vip"><img src="docs/assets/profile/link-email.svg" alt="写信 Email" height="46"></a>
+<a href="https://mtoo.vip"><img src="docs/assets/profile/link-site.svg" alt="mtoo.vip" height="46"></a> <a href="https://mtoo.vip/projects"><img src="docs/assets/profile/link-projects.svg" alt="项目 Projects" height="46"></a> <a href="https://mtoo.vip/about"><img src="docs/assets/profile/link-about.svg" alt="关于 About" height="46"></a> <a href="https://mtoo.vip/sponsor"><img src="docs/assets/profile/link-sponsor.svg" alt="赞助 Sponsor" height="46"></a> <a href="mailto:cgg@mtoo.vip"><img src="docs/assets/profile/link-email.svg" alt="写信 Email" height="46"></a>
 
 <br><br>
 
-<em>币圈从不收盘，阳台只认节气。</em><br>
-<strong>币圈技术支持</strong> 是饭碗，<strong>把 IPTV、流媒体和自托管工具搬回自己家</strong> 是长期爱好。  
-喝茶、养花、种点菜，顺手把一切新东西拆开看一遍。  
-<sub>不接广告 · 不做会员 · 不写「该内容仅会员可见」</sub>
+<strong>IPTV 网关、播放器与自托管工具。</strong>  
+两个开源项目，都在我自己的机器上跑着。  
+<sub>代码全部公开 · 不接广告 · 不设账号墙</sub>
 
 </div>
 
@@ -28,7 +27,7 @@
 ## 02 · 常用工具箱
 
 <p align="center">
-  <img src="docs/assets/profile/tech/csharp.svg" alt="C#" height="40"> <img src="docs/assets/profile/tech/dotnet.svg" alt=".NET" height="40"> <img src="docs/assets/profile/tech/wpf.svg" alt="WPF" height="40"> <img src="docs/assets/profile/tech/libmpv.svg" alt="libmpv" height="40"> <img src="docs/assets/profile/tech/javascript.svg" alt="JavaScript" height="40"> <img src="docs/assets/profile/tech/nodejs.svg" alt="Node.js" height="40"> <img src="docs/assets/profile/tech/express.svg" alt="Express" height="40"> <img src="docs/assets/profile/tech/ffprobe.svg" alt="ffprobe" height="40">
+  <img src="docs/assets/profile/tech/rust.svg" alt="Rust" height="40"> <img src="docs/assets/profile/tech/csharp.svg" alt="C#" height="40"> <img src="docs/assets/profile/tech/dotnet.svg" alt=".NET" height="40"> <img src="docs/assets/profile/tech/wpf.svg" alt="WPF" height="40"> <img src="docs/assets/profile/tech/libmpv.svg" alt="libmpv" height="40"> <img src="docs/assets/profile/tech/javascript.svg" alt="JavaScript" height="40"> <img src="docs/assets/profile/tech/nodejs.svg" alt="Node.js" height="40">
 </p>
 
 <p align="center">
@@ -43,16 +42,16 @@
 > 少不是谦虚，是筛过。
 
 <div align="center">
+<a href="https://github.com/CGG888/OmniIPTV_Engine"><img src="docs/assets/profile/project-omniiptv.svg" alt="OmniIPTV Engine — Rust 写的 IPTV 智能网关，带真实控制台截图" width="100%"></a>
+</div>
+
+<p align="center"><a href="https://github.com/CGG888/OmniIPTV_Engine"><strong>OmniIPTV Engine 源码</strong></a> &nbsp;·&nbsp; <a href="https://cgg888.github.io/OmniIPTV_Engine/">官网与部署指南</a> &nbsp;·&nbsp; <a href="https://github.com/CGG888/OmniIPTV_Engine/releases/latest">下载最新版</a></p>
+
+<div align="center">
 <a href="https://github.com/CGG888/SrcBox"><img src="docs/assets/profile/project-srcbox.svg" alt="SrcBox（源匣）— Windows IPTV 播放器，带真实应用界面截图" width="100%"></a>
 </div>
 
 <p align="center"><a href="https://github.com/CGG888/SrcBox"><strong>SrcBox 源码</strong></a> &nbsp;·&nbsp; <a href="https://srcbox.top">官网 srcbox.top</a> &nbsp;·&nbsp; <a href="https://github.com/CGG888/SrcBox/releases/latest">下载最新版</a></p>
-
-<div align="center">
-<a href="https://github.com/CGG888/channel-sentinel"><img src="docs/assets/profile/project-sentinel.svg" alt="channel-sentinel（频道哨兵）— IPTV 组播与单播流的批量检测和管理，带真实界面截图" width="100%"></a>
-</div>
-
-<p align="center"><a href="https://github.com/CGG888/channel-sentinel"><strong>channel-sentinel 源码</strong></a> &nbsp;·&nbsp; <a href="http://channel-sentinel.top/">官网 channel-sentinel.top</a></p>
 
 ---
 
@@ -76,11 +75,11 @@
 
 ## 05 · 现在在做什么
 
-<img src="docs/assets/profile/now.svg" alt="现在在做三件事：构建 SrcBox；让每一路信号被看见、被记录、被回溯；阳台实验，自动浇水与光照记录" width="100%">
+<img src="docs/assets/profile/now.svg" alt="现在在做三件事：OmniIPTV Engine 把组播和单播转成 HTTP 流；SrcBox 做成不需要说明书的播放器；自托管那套还在搬" width="100%">
 
 <sub>还在搭一套能复用的「搬回自己家」：反代、内网穿透、媒体库、监控。</sub>
 
-<p align="center">一棵菜和一路信号，本质上是同一个问题：<strong>都得自己盯着。</strong></p>
+<p align="center">一路信号从进屋到播出来，<strong>中间不该有陌生人。</strong></p>
 
 ---
 
@@ -96,6 +95,6 @@
 
 <br><br>
 
-<sub>一个人的站。做 IPTV、流媒体与自托管工具，把数据留在自己手里。</sub>
+<sub>一个人的站。做 IPTV 网关、播放器与自托管工具，把数据留在自己手里。</sub>
 
 </div>

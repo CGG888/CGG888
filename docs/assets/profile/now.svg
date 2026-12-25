@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
 <title id="title">现在在做什么</title>
-<desc id="desc">三栏近况：构建 SrcBox；让每一路信号被看见、被记录、被回溯；阳台实验，自动浇水与光照记录。</desc>
+<desc id="desc">三栏近况：OmniIPTV Engine 把运营商的组播和单播转成 HTTP 流；SrcBox 把播放器做成不需要说明书的东西；自托管那套还在搬。</desc>
 
   <defs>
     <linearGradient id="nbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#08111C"/><stop offset=".6" stop-color="#080C14"/><stop offset="1" stop-color="#0B0A16"/></linearGradient>
@@ -16,26 +16,26 @@
       <rect x="80" y="82" width="44" height="2" rx="1" fill="#5CEBFF" opacity=".8"/>
       <circle cx="377" cy="111" r="3.4" fill="#5CEBFF"/>
       <circle cx="377" cy="111" r="7.5" fill="#5CEBFF" opacity=".12"/>
-      <text x="80" y="122" font-family="'Cascadia Mono','JetBrains Mono','SFMono-Regular','Menlo',Consolas,'Liberation Mono',monospace" font-size="12" font-weight="700" letter-spacing="1.9" fill="#5CEBFF">01 / BUILDING</text>
-      <text x="80" y="170" font-family="'Bahnschrift','Segoe UI Variable Display','Segoe UI','Helvetica Neue','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="34" font-weight="700" fill="#F1FAFF">SrcBox</text>
-      <text x="80" y="211" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="19" fill="#A9BFD3">把播放器做成</text>
-      <text x="80" y="241" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="19" fill="#A9BFD3">不需要说明书的东西。</text>
+      <text x="80" y="122" font-family="'Cascadia Mono','JetBrains Mono','SFMono-Regular','Menlo',Consolas,'Liberation Mono',monospace" font-size="12" font-weight="700" letter-spacing="1.9" fill="#5CEBFF">01 / GATEWAY</text>
+      <text x="80" y="170" font-family="'Bahnschrift','Segoe UI Variable Display','Segoe UI','Helvetica Neue','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="28" font-weight="700" fill="#F1FAFF">OmniIPTV Engine</text>
+      <text x="80" y="211" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="19" fill="#A9BFD3">把运营商的组播和单播，</text>
+      <text x="80" y="241" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="19" fill="#A9BFD3">变成任何播放器都能打开的流。</text>
       <rect x="426" y="82" width="348" height="182" rx="18" fill="#0B1420" stroke="#1A2E41" stroke-width="1.3"/>
       <rect x="450" y="82" width="44" height="2" rx="1" fill="#FF6BD6" opacity=".8"/>
       <circle cx="747" cy="111" r="3.4" fill="#FF6BD6"/>
       <circle cx="747" cy="111" r="7.5" fill="#FF6BD6" opacity=".12"/>
-      <text x="450" y="122" font-family="'Cascadia Mono','JetBrains Mono','SFMono-Regular','Menlo',Consolas,'Liberation Mono',monospace" font-size="12" font-weight="700" letter-spacing="1.9" fill="#FF6BD6">02 / WATCHING</text>
-      <text x="450" y="170" font-family="'Bahnschrift','Segoe UI Variable Display','Segoe UI','Helvetica Neue','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="29" font-weight="700" fill="#F1FAFF">channel-sentinel</text>
-      <text x="450" y="211" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="19" fill="#A9BFD3">让每一路信号都能被</text>
-      <text x="450" y="241" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="19" fill="#A9BFD3">看见、记录、回溯。</text>
+      <text x="450" y="122" font-family="'Cascadia Mono','JetBrains Mono','SFMono-Regular','Menlo',Consolas,'Liberation Mono',monospace" font-size="12" font-weight="700" letter-spacing="1.9" fill="#FF6BD6">02 / PLAYER</text>
+      <text x="450" y="170" font-family="'Bahnschrift','Segoe UI Variable Display','Segoe UI','Helvetica Neue','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="34" font-weight="700" fill="#F1FAFF">SrcBox</text>
+      <text x="450" y="211" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="19" fill="#A9BFD3">把播放器做成</text>
+      <text x="450" y="241" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="19" fill="#A9BFD3">不需要说明书的东西。</text>
       <rect x="796" y="82" width="348" height="182" rx="18" fill="#0B1420" stroke="#1A2E41" stroke-width="1.3"/>
       <rect x="820" y="82" width="44" height="2" rx="1" fill="#5CF2B5" opacity=".8"/>
       <circle cx="1117" cy="111" r="3.4" fill="#5CF2B5"/>
       <circle cx="1117" cy="111" r="7.5" fill="#5CF2B5" opacity=".12"/>
-      <text x="820" y="122" font-family="'Cascadia Mono','JetBrains Mono','SFMono-Regular','Menlo',Consolas,'Liberation Mono',monospace" font-size="12" font-weight="700" letter-spacing="1.9" fill="#5CF2B5">03 / GROWING</text>
-      <text x="820" y="170" font-family="'Bahnschrift','Segoe UI Variable Display','Segoe UI','Helvetica Neue','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="33" font-weight="700" fill="#F1FAFF">阳台实验</text>
-      <text x="820" y="211" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="19" fill="#A9BFD3">自动浇水、光照记录，</text>
-      <text x="820" y="241" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="19" fill="#A9BFD3">一株菜从种子到上桌。</text>
+      <text x="820" y="122" font-family="'Cascadia Mono','JetBrains Mono','SFMono-Regular','Menlo',Consolas,'Liberation Mono',monospace" font-size="12" font-weight="700" letter-spacing="1.9" fill="#5CF2B5">03 / SELF-HOSTED</text>
+      <text x="820" y="170" font-family="'Bahnschrift','Segoe UI Variable Display','Segoe UI','Helvetica Neue','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="32" font-weight="700" fill="#F1FAFF">搬回自己家</text>
+      <text x="820" y="211" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="19" fill="#A9BFD3">反代、内网穿透、媒体库、</text>
+      <text x="820" y="241" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="19" fill="#A9BFD3">监控——做了一半，还在搬。</text>
   </g>
   <rect x=".75" y=".75" width="1198.5" height="298.5" rx="27.25" fill="none" stroke="url(#nborder)" stroke-width="1.5"/>
 </svg>

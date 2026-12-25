@@ -29,17 +29,17 @@ Q = 82
 
 # src  →  dst (relative to docs/)
 SHOTS = [
+    # OmniIPTV Engine — Rust IPTV gateway (web console screenshots)
+    (r"OmniIPTV_Engine\site\assets\screens\overview.webp",  "projects/omni-01.webp"),
+    (r"OmniIPTV_Engine\site\assets\screens\channels.webp",  "projects/omni-02.webp"),
+    (r"OmniIPTV_Engine\site\assets\screens\status.webp",    "projects/omni-03.webp"),
+    (r"OmniIPTV_Engine\site\assets\screens\settings.webp",  "projects/omni-04.webp"),
     # SrcBox — Windows IPTV player
     (r"SrcBox\docs\screenshots\main.png",                 "projects/srcbox-01.webp"),
     (r"SrcBox\docs\screenshots\epg.png",                  "projects/srcbox-02.webp"),
     (r"SrcBox\docs\screenshots\multiscreen.png",          "projects/srcbox-03.webp"),
     (r"SrcBox\docs\screenshots\settings.png",             "projects/srcbox-04.webp"),
     (r"SrcBox\docs\screenshots\web-remote-full-dark.png", "projects/srcbox-05.webp"),
-    # channel-sentinel — stream checker
-    #   note: github.com/CGG888/Iptv-Checker is a *rename redirect* to this same
-    #   repo, so it is deliberately not treated as a second project.
-    (r"channel-sentinel\public\preview.png",              "projects/sentinel-01.webp"),
-    (r"channel-sentinel\public\preview2.png",             "projects/sentinel-02.webp"),
 ]
 
 # payment QRs live in the workspace root; they are PNG on purpose — a lossy
@@ -86,31 +86,24 @@ def qr(src, dst_rel):
         im = im.resize((round(w * s), round(h * s)), Image.LANCZOS)
     im.save(dst, "PNG", optimize=True)
     print("  %-42s %5dx%-5d -> %5dx%-5d  %7.1f KB  (%s)"
-          % (os.path.basename(src), w, h, im.size[0], im.size[1], kb(dst), dst_rel))
+          % (os.path.basename(dst_rel), w, h, im.size[0], im.size[1], kb(dst), dst_rel))
     return dst
 
 
 def og_card(dst):
-    """1200x630 Open Graph card, drawn in the same cyberpunk-neon key as the site:
-    near-black ground, cyan/magenta glow, monospace latin, bold han headline."""
-    from PIL import ImageDraw, ImageFont, ImageFilter
+    """1200x630 Open Graph card, drawn in the same minimal-dark key as the site:
+    near-black ground, one accent rule, bold han headline, quiet meta row."""
+    from PIL import ImageDraw, ImageFont
 
     W, H = 1200, 630
-    BG = (10, 10, 15)          # --bg   #0a0a0f
-    CY = (0, 255, 255)         # --cy
-    MG = (255, 0, 255)         # --mg
-    FG = (233, 247, 255)       # --fg
-    DIM = (120, 150, 165)
-    GRID = (22, 46, 52)
+    BG = (11, 13, 16)          # --bg    #0b0d10
+    LINE = (31, 36, 44)        # --line  #1f242c
+    FG = (231, 234, 238)       # --text  #e7eaee
+    DIM = (141, 151, 165)      # --muted #8d97a5
+    ACC = (86, 200, 216)       # --accent #56c8d8
 
-    im = Image.new("RGBA", (W, H), BG + (255,))
+    im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
-
-    # engineering grid
-    for x in range(0, W, 60):
-        d.line([(x, 0), (x, H)], fill=GRID + (255,), width=1)
-    for y in range(0, H, 60):
-        d.line([(0, y), (W, y)], fill=GRID + (255,), width=1)
 
     def pick(*cands):
         for c in cands:
@@ -121,38 +114,31 @@ def og_card(dst):
     WINFONTS = r"C:\Windows\Fonts"
     han = ImageFont.truetype(pick(os.path.join(WINFONTS, "msyhbd.ttc"),
                                  os.path.join(WINFONTS, "simhei.ttf"),
-                                 os.path.join(WINFONTS, "simsun.ttc")), 86)
+                                 os.path.join(WINFONTS, "simsun.ttc")), 78)
     han_s = ImageFont.truetype(pick(os.path.join(WINFONTS, "msyh.ttc"),
-                                   os.path.join(WINFONTS, "simsun.ttc")), 26)
+                                   os.path.join(WINFONTS, "simsun.ttc")), 28)
     mono = ImageFont.truetype(pick(os.path.join(WINFONTS, "consola.ttf"),
-                                  os.path.join(WINFONTS, "cour.ttf")), 21)
+                                  os.path.join(WINFONTS, "cour.ttf")), 20)
     mono_s = ImageFont.truetype(pick(os.path.join(WINFONTS, "consola.ttf"),
                                     os.path.join(WINFONTS, "cour.ttf")), 17)
 
-    def neon(xy, text, font, color, blur=16, anchor=None, strength=190):
-        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(layer).text(xy, text, font=font, fill=color + (strength,), anchor=anchor)
-        im.alpha_composite(layer.filter(ImageFilter.GaussianBlur(blur)))
-        ImageDraw.Draw(im).text(xy, text, font=font, fill=color + (255,), anchor=anchor)
+    M = 76
+    # accent rule + labels
+    d.rectangle([M, 92, M + 56, 95], fill=ACC)
+    d.text((M, 56), "MTOO.VIP", font=mono, fill=ACC)
+    d.text((W - M, 58), "CGG888", font=mono, fill=DIM, anchor="ra")
 
-    M = 68
-    # top rule + labels
-    d.line([(M, 96), (W - M, 96)], fill=(0, 255, 255, 70), width=1)
-    d.text((M, 62), "MTOO.VIP", font=mono, fill=CY + (255,))
-    d.text((W - M, 62), "SELF-PORTRAIT / 001", font=mono, fill=DIM + (255,), anchor="ra")
-
-    # headline, two lines, second one indented
-    neon((M, 150), "别人笑我太疯癫", han, CY, blur=20)
-    neon((M + 74, 262), "我笑他人看不穿", han, MG, blur=20)
+    # headline + one supporting line
+    d.text((M - 3, 176), "把信号，搬回自己家。", font=han, fill=FG)
+    d.text((M, 300), "IPTV 网关 · 播放器 · 自托管工具", font=han_s, fill=DIM)
 
     # bottom rule + meta
-    d.line([(M, 470), (W - M, 470)], fill=(0, 255, 255, 70), width=1)
-    d.text((M, 496), "CGG888 · 超哥哥", font=han_s, fill=FG + (255,))
-    d.text((M, 536), "IPTV · STREAMING · SELF-HOSTED", font=mono_s, fill=DIM + (255,))
-    d.text((W - M, 540), "NO ADS · NO ACCOUNTS · OPEN SOURCE", font=mono_s, fill=DIM + (255,), anchor="ra")
+    d.line([(M, 486), (W - M, 486)], fill=LINE, width=1)
+    d.text((M, 512), "两个开源项目 · 代码全部公开", font=han_s, fill=FG)
+    d.text((W - M, 520), "OPEN SOURCE · NO ADS · NO ACCOUNTS", font=mono_s, fill=DIM, anchor="ra")
 
     ensure(dst)
-    im.convert("RGB").save(dst, "PNG", optimize=True)
+    im.save(dst, "PNG", optimize=True)
     print("  %-42s %5dx%-5d -> %5dx%-5d  %7.1f KB  (og card)"
           % ("(generated)", W, H, W, H, kb(dst)))
 
@@ -190,7 +176,7 @@ def contact_sheet():
         return
     cols, cw, ch, pad, cap = 4, 420, 250, 14, 22
     rows = (len(files) + cols - 1) // cols
-    sheet = Image.new("RGB", (cols * (cw + pad) + pad, rows * (ch + cap + pad) + pad), (10, 10, 15))
+    sheet = Image.new("RGB", (cols * (cw + pad) + pad, rows * (ch + cap + pad) + pad), (11, 13, 16))
     d = ImageDraw.Draw(sheet)
     f = ImageFont.truetype(os.path.join(r"C:\Windows\Fonts", "consola.ttf"), 17)
     for i, name in enumerate(files):
@@ -199,11 +185,15 @@ def contact_sheet():
         x = pad + (i % cols) * (cw + pad)
         y = pad + (i // cols) * (ch + cap + pad)
         sheet.paste(im, (x, y + (ch - im.size[1]) // 2))
-        d.text((x, y + ch + 4), name, font=f, fill=(0, 255, 255))
+        d.text((x, y + ch + 4), name, font=f, fill=(86, 200, 216))
     out = os.path.join(ROOT, "tools", "_contact-sheet.png")
     sheet.save(out, "PNG", optimize=True)
     print("  contact sheet -> %s (%d shots)" % (os.path.relpath(out, ROOT), len(files)))
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "--og-only":
+        # redraw just the share card; project shots are left exactly as published
+        og_card(os.path.join(OUT_IMG, "og.png"))
+    else:
+        main()

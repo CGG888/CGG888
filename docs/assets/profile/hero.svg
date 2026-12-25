@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
 <title id="title">CGG888 — 把信号，搬回自己家。</title>
-<desc id="desc">深色信号台风格的个人横幅：CGG888，IPTV、流媒体与自托管；币圈技术支持。右侧是带扫描与脉冲动效的雷达。</desc>
+<desc id="desc">深色信号台风格的个人横幅：CGG888，IPTV 网关、播放器与自托管工具。右侧是带扫描与脉冲动效的雷达。</desc>
 <style>
     .sweep{animation:spin 9s linear infinite;transform-origin:954px 238px;transform-box:view-box}
     .orbit-a{animation:spin 17s linear infinite;transform-origin:954px 238px;transform-box:view-box}
@@ -48,8 +48,8 @@
     <text x="68" y="132" font-family="'Cascadia Mono','JetBrains Mono','SFMono-Regular','Menlo',Consolas,'Liberation Mono',monospace" font-size="15" letter-spacing="2.6" fill="#62E6F3">IPTV · STREAMING · SELF-HOSTED</text>
     <text x="68" y="232" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="86" font-weight="800" letter-spacing=".5" fill="#F4FBFF">把<tspan fill="url(#htitle)">信号</tspan>，</text>
     <text x="68" y="328" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="86" font-weight="800" letter-spacing=".5" fill="#F4FBFF">搬回自己家<tspan fill="#FF6BD6">。</tspan></text>
-    <text x="68" y="386" font-family="'Bahnschrift','Segoe UI Variable Display','Segoe UI','Helvetica Neue','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="24" font-weight="600" fill="#D8E8F5">币圈技术支持 <tspan fill="#5D7890"> / </tspan> IPTV · 流媒体 · 自托管</text>
-    <text x="68" y="422" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="23" fill="#8FA8BF">喝茶、养花、种菜，也把一切新东西拆开看一遍。</text>
+    <text x="68" y="386" font-family="'Bahnschrift','Segoe UI Variable Display','Segoe UI','Helvetica Neue','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="24" font-weight="600" fill="#D8E8F5">IPTV 网关 <tspan fill="#5D7890"> / </tspan> 播放器 <tspan fill="#5D7890"> / </tspan> 自托管工具</text>
+    <text x="68" y="422" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="23" fill="#8FA8BF">代码全部公开，不接广告，不设账号墙。</text>
 
     <!-- signal instrument -->
     <text x="954" y="37" text-anchor="middle" font-family="'Cascadia Mono','JetBrains Mono','SFMono-Regular','Menlo',Consolas,'Liberation Mono',monospace" font-size="11.5" letter-spacing="3" fill="#6F8CA3">SIGNAL / ACQUIRED</text>

@@ -26,11 +26,50 @@ const OUT = path.join(ROOT, "docs", "assets", "data", "projects.json");
 const CACHE = path.join(ROOT, "tools", "stars-cache.json");
 const USER = "CGG888";
 
-/* ---------- curated: the pinned repos, and only those ---------- */
+/* ---------- curated: the pinned repos, and only those ----------
+   Two repos are shown at the door: the Rust gateway and the Windows player.
+   Everything a machine cannot know lives here — 中文名, the one-line pitch, the
+   chips, the highlights and which screenshot belongs to which repo. The prose
+   (`description`) is curated on purpose: the repo blurbs are written for the
+   repo page, not for this site. Numbers still come from the live sources. */
 const PINNED = [
   {
+    name: "OmniIPTV_Engine",
+    display: "OmniIPTV Engine",
+    slug: "omniiptv",
+    cn: "",
+    role: "IPTV 智能网关",
+    kind: "original",
+    homepage: "https://cgg888.github.io/OmniIPTV_Engine/",
+    cover: "assets/img/projects/omni-01.webp",
+    gallery: [
+      "assets/img/projects/omni-02.webp",
+      "assets/img/projects/omni-03.webp",
+      "assets/img/projects/omni-04.webp",
+    ],
+    tagline: "把运营商的组播和单播，变成任何播放器都能打开的 HTTP 流。",
+    sub: "Rust · 一个静态二进制 · OpenWrt 与 Linux 通用",
+    chips: ["组播转 HTTP", "FCC 快速换台", "多源容错", "OpenWrt 安装包"],
+    description:
+      "OmniIPTV Engine 是一个用 Rust 写的 IPTV 智能网关：它站在机顶盒的位置登录运营商门户、拿到频道与回看地址，再把组播和单播统一转成普通 HTTP 流——VLC、电视、手机、TVBox 直接就能看。Web 控制台与状态页编译期内嵌，对外只开一个端口。",
+    note: "当前主线可端到端运行，回看需要播放器支持 catchup 模板。",
+    points: [
+      "组播转 HTTP —— 用户态收包，出向 splice() 半零拷贝",
+      "单播与回看代理 —— 转发请求头、剥离会话认证头",
+      "多源容错 —— 看门狗自动切源，带熔断与防抖",
+      "运营商 FCC 快速换台 —— 交接窗口缺帧就丢弃，等下一个 IDR",
+      "门户抓取 —— EDS 鉴权取频道清单，可按间隔自动重抓",
+      "播放列表与 EPG —— M3U / JSON / TXT、XMLTV、台标本地托管",
+      "管理鉴权 —— off / write / all 三档，页面本身免 token",
+      "OpenWrt 集成 —— LuCI 入口，ipk 与 apk 双格式",
+    ],
+  },
+  {
     name: "SrcBox",
+    display: "SrcBox",
+    slug: "srcbox",
     cn: "源匣",
+    role: "Windows IPTV 播放器",
     kind: "original",
     homepage: "https://srcbox.top",
     cover: "assets/img/projects/srcbox-01.webp",
@@ -40,7 +79,12 @@ const PINNED = [
       "assets/img/projects/srcbox-04.webp",
       "assets/img/projects/srcbox-05.webp",
     ],
-    note: "我自己在用的那个播放器。Windows、libmpv 内核、WPF 界面，没有广告位。",
+    tagline: "我自己在用的那个 IPTV 播放器。",
+    sub: "Windows · libmpv 内核 · WPF 界面",
+    chips: ["FCC 极速切台", "M3U + EPG", "时移回看", "多屏同播"],
+    description:
+      "源匣（SrcBox）是一款基于 libmpv 的开源 Windows IPTV 播放器，采用 WPF 构建，支持 M3U / EPG、FCC 极速切台、时移回看、预约录制、多屏同播与 Web 远程控制。",
+    note: "没有广告位，没有账号墙，装上就能看。",
     points: [
       "FCC 极速切台 —— 毫秒级换台，不用等",
       "M3U + EPG —— 本地/远程播放列表与完整节目单",
@@ -50,23 +94,6 @@ const PINNED = [
       "硬件解码 —— D3D11VA · DXVA2 · NVDEC 自动切换",
       "Web 远程控制 —— 用浏览器操控播放器",
       "频道管理 —— 分组、搜索、收藏、历史",
-    ],
-  },
-  {
-    name: "channel-sentinel",
-    cn: "频道哨兵",
-    kind: "original",
-    homepage: "",
-    cover: "assets/img/projects/sentinel-01.webp",
-    gallery: ["assets/img/projects/sentinel-02.webp"],
-    note: "这个仓库以前叫 Iptv-Checker，旧链接会跳到这里。",
-    points: [
-      "批量检测 —— 在线/离线、分辨率、帧率、编码",
-      "组播走 mpegts.js，单播与回看走 hls.js",
-      "回放规则由后端规则中心统一执行",
-      "台标模板统一到 /api/logo，内外网分开",
-      "导出 M3U · TXT · JSON · TVBox · Xtream",
-      "Docker 镜像 cgg888/channel-sentinel",
     ],
   },
 ];
@@ -277,11 +304,17 @@ function readJson(p) {
 
     pinned.push({
       name: item.name,
+      display: item.display,
+      slug: item.slug,
       cn: item.cn,
+      role: item.role,
       kind: item.kind,
       url: "https://github.com/" + USER + "/" + item.name,
       homepage: item.homepage || (live1 && live1.homepage) || old.homepage || "",
-      description: (live1 && live1.description) || old.description || "",
+      description: item.description || (live1 && live1.description) || old.description || "",
+      tagline: item.tagline,
+      sub: item.sub,
+      chips: item.chips,
       note: item.note,
       stars,
       forks,

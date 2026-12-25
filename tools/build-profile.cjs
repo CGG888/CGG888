@@ -241,6 +241,39 @@ function textW(str, size, mono) {
   return w;
 }
 
+/* greedy wrap that works for mixed CJK / latin: latin words stay whole, CJK
+   breaks per character. Returns the lines, never a single overflowing one. */
+function wrapText(str, size, maxW, mono) {
+  const units = [];
+  let buf = "";
+  for (const ch of String(str || "")) {
+    if (/[A-Za-z0-9_.#+/-]/.test(ch)) {
+      buf += ch;
+    } else {
+      if (buf) { units.push(buf); buf = ""; }
+      units.push(ch);
+    }
+  }
+  if (buf) units.push(buf);
+
+  const lines = [];
+  let cur = "";
+  let w = 0;
+  for (const u of units) {
+    const uw = textW(u, size, mono);
+    if (cur && w + uw > maxW) {
+      lines.push(cur.replace(/\s+$/, ""));
+      cur = u === " " ? "" : u;
+      w = u === " " ? 0 : uw;
+    } else {
+      cur += u;
+      w += uw;
+    }
+  }
+  if (cur.trim()) lines.push(cur.replace(/\s+$/, ""));
+  return lines;
+}
+
 /* ---------------------------------------------------------------- buttons --- */
 
 function makeButton(b) {
@@ -272,7 +305,7 @@ function makeButton(b) {
 
 const BUTTONS = [
   { file: "link-site.svg", label: "mtoo.vip", w: 150, primary: true },
-  { file: "link-projects.svg", label: "作品 Projects", w: 160 },
+  { file: "link-projects.svg", label: "项目 Projects", w: 160 },
   { file: "link-about.svg", label: "关于 About", w: 140 },
   { file: "link-sponsor.svg", label: "赞助 Sponsor", w: 158, accent: C.magenta },
   { file: "link-email.svg", label: "写信 Email", w: 140 },
@@ -281,14 +314,13 @@ const BUTTONS = [
 /* ------------------------------------------------------------ tech badges --- */
 
 const TECH = [
+  ["rust.svg", "Rust", "#FF9F5A"],
   ["csharp.svg", "C#", "#9B7BFF"],
   ["dotnet.svg", ".NET", "#6C8CFF"],
   ["wpf.svg", "WPF", "#4CB8FF"],
   ["libmpv.svg", "libmpv", "#5CEBFF"],
   ["javascript.svg", "JavaScript", "#FFE066"],
   ["nodejs.svg", "Node.js", "#5CF2A6"],
-  ["express.svg", "Express", "#A7B4C2"],
-  ["ffprobe.svg", "ffprobe", "#FF9F5A"],
   ["docker.svg", "Docker", "#4DA6FF"],
   ["linux.svg", "Linux", "#FFD166"],
   ["nginx.svg", "Nginx", "#42D392"],
@@ -378,8 +410,8 @@ function makeHero() {
     <text x="68" y="132" font-family="${MONO}" font-size="15" letter-spacing="2.6" fill="#62E6F3">IPTV · STREAMING · SELF-HOSTED</text>
     <text x="68" y="232" font-family="${CJK}" font-size="86" font-weight="800" letter-spacing=".5" fill="#F4FBFF">把<tspan fill="url(#htitle)">信号</tspan>，</text>
     <text x="68" y="328" font-family="${CJK}" font-size="86" font-weight="800" letter-spacing=".5" fill="#F4FBFF">搬回自己家<tspan fill="${C.magenta}">。</tspan></text>
-    <text x="68" y="386" font-family="${SANS}" font-size="24" font-weight="600" fill="#D8E8F5">币圈技术支持 <tspan fill="#5D7890"> / </tspan> IPTV · 流媒体 · 自托管</text>
-    <text x="68" y="422" font-family="${CJK}" font-size="23" fill="#8FA8BF">喝茶、养花、种菜，也把一切新东西拆开看一遍。</text>
+    <text x="68" y="386" font-family="${SANS}" font-size="24" font-weight="600" fill="#D8E8F5">IPTV 网关 <tspan fill="#5D7890"> / </tspan> 播放器 <tspan fill="#5D7890"> / </tspan> 自托管工具</text>
+    <text x="68" y="422" font-family="${CJK}" font-size="23" fill="#8FA8BF">代码全部公开，不接广告，不设账号墙。</text>
 
     <!-- signal instrument -->
     <text x="${cx}" y="37" text-anchor="middle" font-family="${MONO}" font-size="11.5" letter-spacing="3" fill="#6F8CA3">SIGNAL / ACQUIRED</text>
@@ -414,7 +446,7 @@ function makeHero() {
   </g>
   <rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="29.25" fill="none" stroke="url(#hborder)" stroke-width="1.5"/>`;
 
-  return svg(W, H, "CGG888 — 把信号，搬回自己家。", "深色信号台风格的个人横幅：CGG888，IPTV、流媒体与自托管；币圈技术支持。右侧是带扫描与脉冲动效的雷达。", body, css);
+  return svg(W, H, "CGG888 — 把信号，搬回自己家。", "深色信号台风格的个人横幅：CGG888，IPTV 网关、播放器与自托管工具。右侧是带扫描与脉冲动效的雷达。", body, css);
 }
 
 /* -------------------------------------------------------------- telemetry --- */
@@ -530,20 +562,24 @@ function makeProjectCard(p, index) {
   const frameX = flip ? 52 : 600;
   const frameY = 114, fw = 548, fh = 332, chrome = 34;
   const shot = fs.readFileSync(path.join(ROOT, "docs", p.cover)).toString("base64");
-  const isSentinel = p.name === "channel-sentinel";
-  const title = p.name;
-  const titleSize = isSentinel ? 54 : 72;
+  const display = p.display || String(p.name).replace(/_/g, " ");
   const cn = p.cn || "";
-  const desc1 = isSentinel ? "让每一路信号都被看见、被记录、被回溯。" : "我自己在用的那个 IPTV 播放器。";
-  const desc2 = isSentinel
-    ? "Node.js + Express + ffprobe · 组播 / 单播批量检测"
-    : "Windows · libmpv 内核 · WPF 界面 · 没有广告位";
-  const chips = isSentinel ? ["批量检测", "组播 / 单播", "多格式导出", "Docker"] : ["FCC 极速切台", "M3U + EPG", "时移回看", "多屏同看"];
+  const role = p.role || "";
+  const MAXW = 500;
+  const titleSize = Math.max(40, Math.min(72, Math.floor(MAXW / (textW(display, 1) || 1))));
+  const desc1 = p.tagline || "";
+  const desc2 = p.sub || "";
+  const chips = (p.chips || []).slice(0, 4);
+  const desc1Lines = wrapText(desc1, 24, MAXW).slice(0, 2);
+  const desc2Lines = wrapText(desc2, 19, MAXW).slice(0, 2);
+  const y1 = 200;
+  const y2 = y1 + desc1Lines.length * 32 + 4;
+  const chipY = y2 + desc2Lines.length * 26 + 14;
   let chipX = textX;
   let chipSvg = "";
   for (const label of chips) {
     const cw = Math.ceil(textW(label, 15, false) + 28);
-    chipSvg += `<rect x="${chipX}" y="274" width="${cw}" height="32" rx="16" fill="${accent}" fill-opacity=".085" stroke="${accent}" stroke-opacity=".32" stroke-width="1"/><text x="${chipX + 14}" y="295.5" font-family="${SANS}" font-size="15" font-weight="600" fill="#D5E6F5">${esc(label)}</text>`;
+    chipSvg += `<rect x="${chipX}" y="${chipY}" width="${cw}" height="32" rx="16" fill="${accent}" fill-opacity=".085" stroke="${accent}" stroke-opacity=".32" stroke-width="1"/><text x="${chipX + 14}" y="${chipY + 21.5}" font-family="${SANS}" font-size="15" font-weight="600" fill="#D5E6F5">${esc(label)}</text>`;
     chipX += cw + 9;
   }
   const stats = [
@@ -556,13 +592,13 @@ function makeProjectCard(p, index) {
   let statsSvg = "";
   stats.forEach(([label, value], i) => {
     const x = textX + offsets[i];
-    statsSvg += `<text x="${x}" y="397" font-family="${MONO}" font-size="11.5" font-weight="700" letter-spacing="1.7" fill="#7893AB">${label}</text><text x="${x}" y="437" font-family="${SANS}" font-size="${i === 3 ? 28 : 30}" font-weight="700" fill="#F0F9FF">${esc(value)}</text>`;
-    if (i > 0) statsSvg += `<line x1="${x - 13}" y1="380" x2="${x - 13}" y2="443" stroke="#1D3347" stroke-width="1"/>`;
+    statsSvg += `<text x="${x}" y="404" font-family="${MONO}" font-size="11.5" font-weight="700" letter-spacing="1.7" fill="#7893AB">${label}</text><text x="${x}" y="444" font-family="${SANS}" font-size="${i === 3 ? 28 : 30}" font-weight="700" fill="#F0F9FF">${esc(value)}</text>`;
+    if (i > 0) statsSvg += `<line x1="${x - 13}" y1="387" x2="${x - 13}" y2="450" stroke="#1D3347" stroke-width="1"/>`;
   });
   const rot = flip ? -2 : 2;
   const backX = frameX + (flip ? -14 : 14);
   const backY = frameY - 14;
-  const chromeTitle = isSentinel ? "CHANNEL SENTINEL · WEB UI" : "SRCBOX · IPTV PLAYER";
+  const chromeTitle = (p.slug || String(p.name).replace(/_/g, "")).toUpperCase() + (p.lang ? " · " + String(p.lang).toUpperCase() : "");
 
   const defs = `
   <defs>
@@ -583,10 +619,10 @@ function makeProjectCard(p, index) {
     <rect width="${W}" height="${H}" fill="url(#pglow2)"/>
 
     <text x="${textX}" y="68" font-family="${MONO}" font-size="13" font-weight="700" letter-spacing="2.2" fill="${accent}">FEATURED PROJECT / 0${index + 1}</text>
-    <text x="${textX + 500}" y="68" text-anchor="end" font-family="${SANS}" font-size="14" letter-spacing="1" fill="#7893AB">${esc(cn)} · ${first ? "IPTV PLAYER" : "STREAM OPS"}</text>
-    <text x="${textX - 2}" y="148" font-family="${SANS}" font-size="${titleSize}" font-weight="700" letter-spacing="-.4" fill="#F4FBFF">${esc(title)}</text>
-    <text x="${textX}" y="208" font-family="${CJK}" font-size="24" font-weight="700" fill="#DCEBFA">${esc(desc1)}</text>
-    <text x="${textX}" y="244" font-family="${SANS}" font-size="20.5" fill="#8FA8BF">${esc(desc2)}</text>
+    <text x="${textX + 500}" y="68" text-anchor="end" font-family="${SANS}" font-size="14" letter-spacing="1" fill="#7893AB">${esc(cn ? cn + " · " + role : role)}</text>
+    <text x="${textX - 2}" y="148" font-family="${SANS}" font-size="${titleSize}" font-weight="700" letter-spacing="-.4" fill="#F4FBFF">${esc(display)}</text>
+    ${desc1Lines.map((l, i) => `<text x="${textX}" y="${y1 + i * 32}" font-family="${CJK}" font-size="24" font-weight="700" fill="#DCEBFA">${esc(l)}</text>`).join("\n    ")}
+    ${desc2Lines.map((l, i) => `<text x="${textX}" y="${y2 + i * 26}" font-family="${SANS}" font-size="19" fill="#8FA8BF">${esc(l)}</text>`).join("\n    ")}
     ${chipSvg}
     ${statsSvg}
     <rect x="${textX}" y="474" width="238" height="48" rx="24" fill="url(#pbtn)"/>
@@ -611,20 +647,40 @@ function makeProjectCard(p, index) {
 
   return svg(
     W, H,
-    `${p.name}${cn ? "（" + cn + "）" : ""} — 精选项目`,
-    `${p.name} 项目展示卡：${desc1} 包含真实界面截图，${p.stars} stars，${p.forks} forks，${p.release || "最新版本"}。`,
+    `${display}${cn ? "（" + cn + "）" : ""} — 精选项目`,
+    `${display} 项目展示卡：${desc1} 包含真实界面截图，${p.stars} stars，${p.forks} forks，${p.release || "最新版本"}。`,
     body
   );
 }
 
 /* ---------------------------------------------------------------- now card --- */
 
-function makeNow() {
+function makeNow(projects) {
   const W = 1200, H = 300;
+  const first = projects[0] || {};
+  const second = projects[1] || {};
   const cols = [
-    { tag: "01 / BUILDING", accent: C.cyan, title: "SrcBox", titleSize: 34, lines: ["把播放器做成", "不需要说明书的东西。"] },
-    { tag: "02 / WATCHING", accent: C.magenta, title: "channel-sentinel", titleSize: 29, lines: ["让每一路信号都能被", "看见、记录、回溯。"] },
-    { tag: "03 / GROWING", accent: C.green, title: "阳台实验", titleSize: 33, lines: ["自动浇水、光照记录，", "一株菜从种子到上桌。"] },
+    {
+      tag: "01 / GATEWAY",
+      accent: C.cyan,
+      title: first.display || first.name || "OmniIPTV Engine",
+      titleSize: 28,
+      lines: ["把运营商的组播和单播，", "变成任何播放器都能打开的流。"],
+    },
+    {
+      tag: "02 / PLAYER",
+      accent: C.magenta,
+      title: second.display || second.name || "SrcBox",
+      titleSize: 34,
+      lines: ["把播放器做成", "不需要说明书的东西。"],
+    },
+    {
+      tag: "03 / SELF-HOSTED",
+      accent: C.green,
+      title: "搬回自己家",
+      titleSize: 32,
+      lines: ["反代、内网穿透、媒体库、", "监控——做了一半，还在搬。"],
+    },
   ];
   const defs = `
   <defs>
@@ -654,7 +710,7 @@ function makeNow() {
     ${cells}
   </g>
   <rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="27.25" fill="none" stroke="url(#nborder)" stroke-width="1.5"/>`;
-  return svg(W, H, "现在在做什么", "三栏近况：构建 SrcBox；让每一路信号被看见、被记录、被回溯；阳台实验，自动浇水与光照记录。", body);
+  return svg(W, H, "现在在做什么", "三栏近况：OmniIPTV Engine 把运营商的组播和单播转成 HTTP 流；SrcBox 把播放器做成不需要说明书的东西；自托管那套还在搬。", body);
 }
 
 /* ----------------------------------------------------------- sponsor card --- */
@@ -716,12 +772,12 @@ function makeSponsor() {
   for (const b of BUTTONS) put(b.file, makeButton(b));
   for (const [file, label, color] of TECH) put("tech/" + file, makeTech(label, color).svg);
   put("telemetry.svg", makeTelemetry(s));
-  put("now.svg", makeNow());
-  put("sponsor.svg", makeSponsor());
   const projects = JSON.parse(fs.readFileSync(PROJECTS, "utf8")).pinned || [];
+  put("now.svg", makeNow(projects));
+  put("sponsor.svg", makeSponsor());
   projects.forEach((p, i) => {
-    const rel = p.name === "SrcBox" ? "project-srcbox.svg" : "project-sentinel.svg";
-    put(rel, makeProjectCard(p, i));
+    const slug = p.slug || String(p.name).toLowerCase().replace(/[^a-z0-9]+/g, "");
+    put(`project-${slug}.svg`, makeProjectCard(p, i));
   });
   console.log("  wrote " + written.length + " SVG assets to docs/assets/profile/");
   for (const rel of written) {
