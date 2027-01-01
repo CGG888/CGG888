@@ -42,16 +42,18 @@
 > 少不是谦虚，是筛过。
 
 <div align="center">
-<a href="https://github.com/CGG888/OmniIPTV_Engine"><img src="docs/assets/profile/project-omniiptv.svg" alt="OmniIPTV Engine — Rust 写的 IPTV 智能网关，带真实控制台截图" width="100%"></a>
+<a href="https://github.com/CGG888/OmniIPTV_Engine"><img src="https://raw.githubusercontent.com/CGG888/CGG888/profile-assets/project-omniiptv.svg" alt="OmniIPTV Engine — Rust 写的 IPTV 智能网关，带真实控制台截图" width="100%"></a>
 </div>
 
 <p align="center"><a href="https://github.com/CGG888/OmniIPTV_Engine"><strong>OmniIPTV Engine 源码</strong></a> &nbsp;·&nbsp; <a href="https://cgg888.github.io/OmniIPTV_Engine/">官网与部署指南</a> &nbsp;·&nbsp; <a href="https://github.com/CGG888/OmniIPTV_Engine/releases/latest">下载最新版</a></p>
 
 <div align="center">
-<a href="https://github.com/CGG888/SrcBox"><img src="docs/assets/profile/project-srcbox.svg" alt="SrcBox（源匣）— Windows IPTV 播放器，带真实应用界面截图" width="100%"></a>
+<a href="https://github.com/CGG888/SrcBox"><img src="https://raw.githubusercontent.com/CGG888/CGG888/profile-assets/project-srcbox.svg" alt="SrcBox（源匣）— Windows IPTV 播放器，带真实应用界面截图" width="100%"></a>
 </div>
 
 <p align="center"><a href="https://github.com/CGG888/SrcBox"><strong>SrcBox 源码</strong></a> &nbsp;·&nbsp; <a href="https://srcbox.top">官网 srcbox.top</a> &nbsp;·&nbsp; <a href="https://github.com/CGG888/SrcBox/releases/latest">下载最新版</a></p>
+
+<sub>项目卡上的 stars、forks 和版本号，和上面的遥测图一样，每天自动跟着 GitHub 实时数据重画。</sub>
 
 ---
 

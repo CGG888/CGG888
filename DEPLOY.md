@@ -66,7 +66,8 @@ chips、亮点、截图归属，以及**站点用的简介**（`description` 故
 ```bash
 node tools/build-profile.cjs            # 抓最新 GraphQL 数据 → tools/profile-snapshot.json + 全部 SVG
 node tools/build-profile.cjs --offline  # 不联网，用上一次快照重画
-node tools/build-profile.cjs --telemetry-only --out=telemetry.svg  # 每日工作流只跑这一条
+node tools/build-profile.cjs --telemetry-only --out=telemetry.svg  # 每日工作流跑这条（遥测）
+node tools/build-profile.cjs --cards-only --out=some/dir           # 每日工作流也跑这条（项目卡，stars/forks/版本号实时）
 ```
 
 `docs/assets/profile/**` 是 `github.com/CGG888` 个人主页 README 的全部配图：横幅、五个导航胶囊、
@@ -74,8 +75,9 @@ node tools/build-profile.cjs --telemetry-only --out=telemetry.svg  # 每日工�
 近况和赞助卡。项目卡的文案（标题、一句话、chips）直接读 `projects.json`，文件名取 `slug`，
 所以换入口项目时只要改 `PINNED` 再重跑一次。
 
-遥测由 `.github/workflows/profile-telemetry.yml` 每天 10:17（北京时间）刷新，
-提交到 `profile-assets` 分支的 `telemetry.svg`，README 只引用那张图；因此每日提交不会动 `main`，
+遥测和项目卡由 `.github/workflows/profile-telemetry.yml` 每天 10:17（北京时间）刷新，
+提交到 `profile-assets` 分支的 `telemetry.svg` 与 `project-*.svg`，README 只引用那张分支上的图
+（stars、forks、最新版本号都是当天实抓）；因此每日提交不会动 `main`，
 也不会触发 mtoo.vip 的 Pages 重新构建。`.github/FUNDING.yml` 把仓库的 Sponsor 按钮指向赞助页。
 
 ## 4. 发布

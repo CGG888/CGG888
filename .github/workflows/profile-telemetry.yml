@@ -36,13 +36,16 @@ jobs:
           path: telemetry-out
           fetch-depth: 0
 
+      - name: Redraw the featured project cards from live data
+        run: node tools/build-profile.cjs --cards-only --out=telemetry-out
+
       - name: Commit only when the drawing changed
         run: |
           cp telemetry.svg telemetry-out/telemetry.svg
           cd telemetry-out
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add telemetry.svg
+          git add -A
           if git diff --cached --quiet; then
             echo "Telemetry is unchanged."
             exit 0

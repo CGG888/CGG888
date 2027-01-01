@@ -12,6 +12,9 @@
  *   node tools/build-profile.cjs --offline       # redraw from the last snapshot
  *   node tools/build-profile.cjs --telemetry-only --out=path/telemetry.svg
  *                                                # what the daily GitHub Action runs
+ *   node tools/build-profile.cjs --cards-only --out=path/to/dir
+ *                                                # redraw the featured project cards
+ *                                                # (stars / forks / release are live)
  *
  * TOKEN: $GH_TOKEN / $GITHUB_TOKEN, else the github.com entry in ~/.git-credentials.
  * Nothing here is a third-party badge service: the SVGs live in this repository.
@@ -28,8 +31,9 @@ const SNAPSHOT = path.join(ROOT, "tools", "profile-snapshot.json");
 const PROJECTS = path.join(ROOT, "docs", "assets", "data", "projects.json");
 const ARGS = process.argv.slice(2);
 const TELEMETRY_ONLY = ARGS.includes("--telemetry-only");
+const CARDS_ONLY = ARGS.includes("--cards-only");
 const OFFLINE = ARGS.includes("--offline");
-const STRICT = TELEMETRY_ONLY || ARGS.includes("--strict");
+const STRICT = TELEMETRY_ONLY || CARDS_ONLY || ARGS.includes("--strict");
 function argValue(name, fallback) {
   const hit = ARGS.find((a) => a === name || a.startsWith(name + "="));
   if (!hit) return fallback;
@@ -38,6 +42,7 @@ function argValue(name, fallback) {
   return ARGS[i + 1] || fallback;
 }
 const TELEMETRY_OUT = path.resolve(argValue("--out", path.join(OUT, "telemetry.svg")));
+const OUT_EXPLICIT = ARGS.some((a) => a === "--out" || a.startsWith("--out="));
 
 const C = {
   bg: "#080C14",
@@ -202,6 +207,22 @@ async function fetchSnapshot() {
     }
   }
   throw last || new Error("GraphQL failed");
+}
+
+async function fetchLatestRelease(repo) {
+  const list = tokens();
+  if (!list.length) throw new Error("no GitHub token");
+  const r = await fetch(`https://api.github.com/repos/CGG888/${repo}/releases/latest`, {
+    headers: {
+      authorization: "bearer " + list[0],
+      accept: "application/vnd.github+json",
+      "user-agent": "mtoo-profile",
+    },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const j = await r.json();
+  return j.tag_name || "";
 }
 
 async function loadSnapshot() {
@@ -759,6 +780,29 @@ function makeSponsor() {
 (async function main() {
   console.log("profile assets — " + (TELEMETRY_ONLY ? "telemetry only" : OFFLINE ? "offline redraw" : "live refresh"));
   const s = await loadSnapshot();
+  if (CARDS_ONLY) {
+    const dir = OUT_EXPLICIT ? TELEMETRY_OUT : OUT;
+    fs.mkdirSync(dir, { recursive: true });
+    const projects = JSON.parse(fs.readFileSync(PROJECTS, "utf8")).pinned || [];
+    const live = new Map((s.topRepos || []).map((r) => [r.name, r]));
+    for (const [i, p] of projects.entries()) {
+      const hit = live.get(p.name);
+      if (hit) {
+        p.stars = hit.stargazerCount;
+        p.forks = hit.forkCount;
+      }
+      try {
+        p.release = (await fetchLatestRelease(p.name)) || p.release;
+      } catch (e) {
+        console.warn("  release lookup failed for " + p.name + " (" + e.message + ") — keeping " + (p.release || "—"));
+      }
+      const slug = p.slug || String(p.name).toLowerCase().replace(/[^a-z0-9]+/g, "");
+      const file = `project-${slug}.svg`;
+      fs.writeFileSync(path.join(dir, file), makeProjectCard(p, i));
+      console.log("  card → " + path.join(dir, file) + `  (${fmt(p.stars)} stars · ${p.forks} forks · ${p.release})`);
+    }
+    return;
+  }
   if (TELEMETRY_ONLY) {
     fs.mkdirSync(path.dirname(TELEMETRY_OUT), { recursive: true });
     fs.writeFileSync(TELEMETRY_OUT, makeTelemetry(s));
